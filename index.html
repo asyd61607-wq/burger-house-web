@@ -1,100 +1,140 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Burger House | Smart Ordering</title>
-    <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background-color: #18181b; color: #f4f4f5; text-align: center; }
-        header { background: linear-gradient(135deg, #ea580c, #9a3412); padding: 45px 20px; border-bottom: 4px solid #f97316; }
-        header h1 { margin: 0; font-size: 2.3em; text-transform: uppercase; }
-        header p { color: #ffedd5; font-size: 1.1em; margin-top: 8px; }
-        .container { padding: 30px 20px; max-width: 800px; margin: auto; }
-        h2 { color: #fb923c; margin-bottom: 20px; }
-        .card { background: #27272a; padding: 20px; margin-bottom: 15px; border-radius: 12px; border: 1px solid #3f3f46; }
-        .card h3 { color: #fb923c; margin: 0 0 8px 0; }
-        .price { color: #4ade80; font-weight: bold; font-size: 1.2em; display: block; margin-bottom: 12px; }
-        .add-btn { background-color: #f97316; color: white; border: none; padding: 10px 22px; border-radius: 20px; font-weight: bold; cursor: pointer; font-size: 15px; }
-        .add-btn:active { transform: scale(0.95); }
-        .cart-box { background: #09090b; border: 2px solid #25D366; padding: 25px; border-radius: 15px; margin-top: 30px; }
-        .order-btn { background-color: #25D366; color: white; padding: 15px 30px; border: none; border-radius: 30px; font-weight: bold; font-size: 18px; cursor: pointer; margin-top: 15px; width: 100%; max-width: 350px; }
-        .clear-btn { background-color: #ef4444; color: white; padding: 8px 18px; border: none; border-radius: 15px; cursor: pointer; margin-top: 10px; font-size: 13px; }
-        footer { margin-top: 40px; padding: 20px; font-size: 0.9em; color: #a1a1aa; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Burger House | Smart Ordering</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; margin: 0; background-color: #1a1a1a; color: #f4f4f5; }
+    header { background: linear-gradient(135deg, #85080c, #9a3412); padding: 40px 20px; text-align: center; border-bottom: 4px solid #f97316; }
+    header h1 { margin: 0; font-size: 2.3em; text-transform: uppercase; }
+    header p { color: #ffedd5; font-size: 1.1em; margin-top: 8px; }
+    .container { padding: 30px 20px; max-width: 800px; margin: auto; }
+    h2 { color: #fb923c; margin-bottom: 20px; }
+    .card { background: #27272a; padding: 20px; margin-bottom: 15px; border-radius: 12px; border: 1px solid #3f3f46; display: flex; align-items: center; gap: 15px; }
+    .card img { width: 90px; height: 90px; border-radius: 10px; object-fit: cover; }
+    .card-info { flex: 1; }
+    .card h3 { color: #fb923c; margin: 0 0 6px 0; }
+    .card p { margin: 0 0 10px 0; font-size: 0.95em; color: #d4d4d8; }
+    .price { color: #4ade80; font-weight: bold; font-size: 1.2em; display: inline-block; margin-right: 12px; }
+    .add-btn { background-color: #f97316; color: white; border: none; padding: 8px 16px; border-radius: 20px; font-weight: bold; cursor: pointer; }
+    .cart-box { background: #27272a; padding: 20px; border-radius: 12px; border: 1px solid #f97316; margin-top: 30px; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #3f3f46; }
+    .del-btn { background: #dc2626; color: white; border: none; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .wa-btn { background: #22c55e; color: white; border: none; padding: 12px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1em; margin-right: 10px; }
+    .clear-btn { background: #52525b; color: white; border: none; padding: 12px 16px; border-radius: 8px; cursor: pointer; }
+    footer { text-align: center; padding: 20px; color: #a1a1aa; font-size: 0.9em; }
+  </style>
 </head>
 <body>
 
-    <header>
-        <h1>🍔 Burger House</h1>
-        <p>Click to Add Items & Order Directly via WhatsApp!</p>
-    </header>
+<header>
+  <h1>🍔 Burger House</h1>
+  <p>Click to Add Items & Order Directly via WhatsApp!</p>
+</header>
 
-    <div class="container">
-        <h2>Interactive Menu</h2>
-        
-        <div class="card">
-            <h3>🔥 Classic Double Cheese</h3>
-            <p>Two juicy beef patties, melted cheddar cheese, and secret sauce.</p>
-            <span class="price">$13.00</span>
-            <button class="add-btn" onclick="addToCart('Classic Double Cheese', 13)">+ Add to Order</button>
-        </div>
+<div class="container">
+  <h2>Interactive Menu</h2>
 
-        <div class="card">
-            <h3>🍄 Mushroom Swiss Burger</h3>
-            <p>Grilled beef patty topped with sautéed mushrooms and Swiss cheese.</p>
-            <span class="price">$15.00</span>
-            <button class="add-btn" onclick="addToCart('Mushroom Swiss Burger', 15)">+ Add to Order</button>
-        </div>
-
-        <div class="card">
-            <h3>🌶️ Spicy Jalapeno Crunch</h3>
-            <p>Crispy chicken breast, spicy jalapenos, and smoky BBQ sauce.</p>
-            <span class="price">$12.00</span>
-            <button class="add-btn" onclick="addToCart('Spicy Jalapeno Crunch', 12)">+ Add to Order</button>
-        </div>
-
-        <div class="cart-box">
-            <h2 style="color: #25D366; margin-top: 0;">🛒 Your Cart</h2>
-            <p id="cart-items" style="color: #d4d4d8;">Your cart is empty. Add some burgers!</p>
-            <h3 id="total-price" style="color: #4ade80;">Total: $0</h3>
-            <button class="order-btn" onclick="sendWhatsApp()">🛵 Send Order on WhatsApp</button>
-            <br>
-            <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
-        </div>
+  <div class="card">
+    <img src="https://unsplash.com" alt="Classic Double Cheese">
+    <div class="card-info">
+      <h3>🔥 Classic Double Cheese</h3>
+      <p>Two juicy beef patties, melted cheddar cheese, and secret sauce.</p>
+      <span class="price">$13.00</span>
+      <button class="add-btn" onclick="addItem('Classic Double Cheese', 13)">+ Add to Order</button>
     </div>
+  </div>
 
-    <footer>
-        Developed with JavaScript by: Eng. Ahmed Saeed Abo El-Enein
-    </footer>
+  <div class="card">
+    <img src="https://unsplash.com" alt="Mushroom Swiss Burger">
+    <div class="card-info">
+      <h3>🍄 Mushroom Swiss Burger</h3>
+      <p>Grilled beef patty topped with sautéed mushrooms and Swiss cheese.</p>
+      <span class="price">$15.00</span>
+      <button class="add-btn" onclick="addItem('Mushroom Swiss Burger', 15)">+ Add to Order</button>
+    </div>
+  </div>
 
-    <script>
-        let cart = [];
-        let total = 0;
+  <div class="card">
+    <img src="https://unsplash.com" alt="Spicy Jalapeno Crunch">
+    <div class="card-info">
+      <h3>🌶 Spicy Jalapeno Crunch</h3>
+      <p>Crispy chicken breast, spicy jalapenos, and smoky BBQ sauce.</p>
+      <span class="price">$12.00</span>
+      <button class="add-btn" onclick="addItem('Spicy Jalapeno Crunch', 12)">+ Add to Order</button>
+    </div>
+  </div>
 
-        function addToCart(itemName, price) {
-            cart.push(itemName);
-            total += price;
-            document.getElementById("cart-items").innerText = "Selected: " + cart.join(", ");
-            document.getElementById("total-price").innerText = "Total: $" + total;
-        }
+  <div class="cart-box">
+    <h2>🛒 Your Cart</h2>
+    <div id="cart-items">Your cart is empty. Add some burgers!</div>
+    <h3>Total: $<span id="total">0</span></h3>
+    <button class="wa-btn" onclick="sendWhatsApp()">🛵 Send Order on WhatsApp</button>
+    <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+  </div>
+</div>
 
-        function clearCart() {
-            cart = [];
-            total = 0;
-            document.getElementById("cart-items").innerText = "Your cart is empty. Add some burgers!";
-            document.getElementById("total-price").innerText = "Total: $0";
-        }
+<footer>Developed with JavaScript by: Eng. Ahmed Saeed Abo El-Enein</footer>
 
-        function sendWhatsApp() {
-            if (cart.length === 0) {
-                alert("Please add at least one burger first!");
-                return;
-            }
-            let message = "Hello Burger House! I want to order: " + cart.join(", ") + " | Total: $" + total;
-            let url = "https://wa.me" + encodeURIComponent(message);
-            window.open(url, "_blank");
-        }
-    </script>
+<script>
+  let cart = [];
+
+  function playSound(freq) {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    osc.frequency.value = freq;
+    osc.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.1);
+  }
+
+  function addItem(name, price) {
+    cart.push({ name, price });
+    playSound(600);
+    renderCart();
+  }
+
+  function removeItem(index) {
+    cart.splice(index, 1);
+    playSound(300);
+    renderCart();
+  }
+
+  function clearCart() {
+    cart = [];
+    playSound(200);
+    renderCart();
+  }
+
+  function renderCart() {
+    const list = document.getElementById('cart-items');
+    const totalEl = document.getElementById('total');
+    if (cart.length === 0) {
+      list.innerHTML = 'Your cart is empty. Add some burgers!';
+      totalEl.innerText = '0';
+      return;
+    }
+    let total = 0;
+    list.innerHTML = cart.map((item, i) => {
+      total += item.price;
+      return `<div class="cart-item">
+        <span>${item.name} - $${item.price}</span>
+        <button class="del-btn" onclick="removeItem(${i})">❌</button>
+      </div>`;
+    }).join('');
+    totalEl.innerText = total;
+  }
+
+  function sendWhatsApp() {
+    if (cart.length === 0) return alert('Your cart is empty!');
+    let text = 'Hello Burger House, I want to order:%0A';
+    let total = 0;
+    cart.forEach(item => { text += `- ${item.name} ($${item.price})%0A`; total += item.price; });
+    text += `Total: $${total}`;
+    window.open(`https://wa.me{text}`, '_blank');
+  }
+</script>
 
 </body>
 </html>
